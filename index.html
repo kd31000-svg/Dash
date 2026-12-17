@@ -110,7 +110,12 @@ const buzz = (kind, native) => (HAPTIC[kind] || [0]).forEach(t => (t ? setTimeou
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // a real, invisible switch under the finger: iOS gives its own tick when your finger flips it
 const addHx = window.__addHx || (() => {}); // a real switch under the finger (works in Safari)
-const press = (el, kind, fn) => { addHx(el); el.addEventListener("click", e => { e.stopPropagation(); buzz(kind, e.target.classList && e.target.classList.contains("hx")); fn(e); }); };
+// a touch that moves more than a few pixels, or scrolls anything, is a scroll, never a tap
+let dragged = false, t0x = 0, t0y = 0;
+document.addEventListener("touchstart", e => { const t = e.touches[0]; t0x = t.clientX; t0y = t.clientY; dragged = false; }, { passive: true, capture: true });
+document.addEventListener("touchmove", e => { const t = e.touches[0]; if (Math.hypot(t.clientX - t0x, t.clientY - t0y) > 8) dragged = true; }, { passive: true, capture: true });
+document.addEventListener("scroll", () => { dragged = true; }, { passive: true, capture: true });
+const press = (el, kind, fn) => { addHx(el); el.addEventListener("click", e => { e.stopPropagation(); if (dragged) { e.preventDefault(); return; } buzz(kind, e.target.classList && e.target.classList.contains("hx")); fn(e); }); };
 
 // ---- small building blocks ----
 const catSplit = list => { const m = {}; list.forEach(r => (m[r.c] = (m[r.c] || 0) + r.a)); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
@@ -135,7 +140,7 @@ function paint() {
   if ($("#bk")) press($("#bk"), "back", () => { stack.pop(); paint(); });
   wire($("#sh"));
 }
-$("#ov").addEventListener("click", e => { if (e.target.id === "ov") { buzz("close"); stack.length = 0; paint(); } });
+$("#ov").addEventListener("click", e => { if (e.target.id === "ov" && !dragged) { buzz("close"); stack.length = 0; paint(); } });
 // swipe the panel down to close it (only when it is scrolled to the top)
 { const sh = $("#sh"), ov = $("#ov"); let y0 = 0, dy = 0, t0 = 0, on = false;
   sh.addEventListener("touchstart", e => { on = sh.scrollTop <= 0; y0 = e.touches[0].clientY; dy = 0; t0 = performance.now(); }, { passive: true });
@@ -269,8 +274,9 @@ function setFocus(c, turn = true) {
 }
 document.querySelectorAll("#legend .lg").forEach(el => press(el, "donut", () => setFocus(el.dataset.c)));
 const stage = $("#stage"); addHx(stage);
-stage.addEventListener("pointerdown", e => { dragging = true; target = null; vel = 0; lastX = downX = e.clientX; lastT = performance.now(); stage.setPointerCapture(e.pointerId); });
-stage.addEventListener("pointermove", e => { if (!dragging) return; const now = performance.now(), dx = e.clientX - lastX; theta -= dx / 90; vel = -(dx / 90) / Math.max((now - lastT) / 1000, 0.008); lastX = e.clientX; lastT = now; });
+let downY = 0;
+stage.addEventListener("pointerdown", e => { dragging = true; target = null; vel = 0; lastX = downX = e.clientX; downY = e.clientY; lastT = performance.now(); });
+stage.addEventListener("pointermove", e => { if (!dragging) return; if (Math.abs(e.clientY - downY) > 12 && Math.abs(e.clientY - downY) > Math.abs(e.clientX - downX)) { dragging = false; vel = 0; return; } const now = performance.now(), dx = e.clientX - lastX; theta -= dx / 90; vel = -(dx / 90) / Math.max((now - lastT) / 1000, 0.008); lastX = e.clientX; lastT = now; });
 stage.addEventListener("pointerup", () => { dragging = false; if (Math.abs(vel) > 0.3) planCoastTicks(); });
 // work out when each slice will pass the ▲ while the wheel slows down, and queue a tick for each
 function planCoastTicks() { const k = -Math.log(0.12); let last = null, n = 0;
@@ -279,9 +285,11 @@ function planCoastTicks() { const k = -Math.log(0.12); let last = null, n = 0;
   for (let t = 0.01; t < 2.5 && n < 40; t += 0.01) { const th = theta + (vel / k) * (1 - Math.exp(-k * t)); const c = at(th);
     if (c !== last) { last = c; n++; setTimeout(tick, t * 1000); } if (Math.abs(vel * Math.exp(-k * t)) < 0.05) break; } }
 stage.addEventListener("click", e => {
+  if (dragged) { e.preventDefault(); return; }
   if (Math.abs(e.clientX - downX) < 6) { vel = 0; const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && (x.classList.contains("seg") || x.classList.contains("lseg")));
     buzz("donut", e.target.classList.contains("hx")); if (el) setFocus(el.dataset.c); else if (focus) setFocus(focus); } });
-stage.addEventListener("pointercancel", () => (dragging = false));
+stage.addEventListener("pointercancel", () => { dragging = false; vel = 0; });
+stage.addEventListener("pointerleave", () => { dragging = false; });
 
 // day-by-day: slide to read each day (a tick per day), lift to open it
 const svgD = $("#days"), dW = $("#daysWrap"); addHx(dW); let cur = -1, moved = false;
@@ -291,7 +299,7 @@ function show(i) { if (i === cur) return; cur = i; tick(); const x = daily[i];
   $("#tip").innerHTML = `<b>${dlabel(x.k)}</b> · ${inr(x.v)}${x.c ? ` <span style="color:#60A5FA">+ card ${inr(x.c)}</span>` : ""}`; }
 dW.addEventListener("pointerdown", e => { moved = false; cur = -1; show(idxAt(e)); });
 dW.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") { const i = idxAt(e); if (i !== cur) moved = true; show(i); } });
-dW.addEventListener("click", e => { e.stopPropagation(); const i = idxAt(e); if (!moved) { buzz("openDay", e.target.classList.contains("hx")); sheet(() => daySheet(daily[i].k)); } });
+dW.addEventListener("click", e => { e.stopPropagation(); if (dragged) { e.preventDefault(); return; } const i = idxAt(e); if (!moved) { buzz("openDay", e.target.classList.contains("hx")); sheet(() => daySheet(daily[i].k)); } });
 
 // stagger the cards in, one after another
 document.querySelectorAll("#app > .grid > .tile, #app > .card").forEach((el, i) => el.style.setProperty("--d", i * 55 + "ms"));
