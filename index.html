@@ -66,17 +66,15 @@ svg text.ax{font-size:10px;fill:var(--dim);text-anchor:middle;font-family:Inter,
 .empty{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--mut);gap:8px}
 .empty b{color:#FAFAFA;font-size:20px}
 .tap,.wk{position:relative}.hx{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.011;z-index:3}
+
+.bar{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;margin:-18px -14px 0;padding:14px 14px 8px;background:linear-gradient(var(--bg) 75%,rgba(8,9,10,0))}
+.bar .crumb{margin:0}
+.hswrap{display:inline-flex;align-items:center;opacity:.9}.hsw{margin:0}
+.hidl{position:fixed;left:-99px;top:0;opacity:0}
+.btnph{min-width:60px}
 </style></head><body>
 <div id="app"></div><div id="ov"><div id="sh"></div></div>
 <script>
-// Haptics: iOS ticks when a switch flips, and code can only flip one that is visible on screen,
-// so a small real switch sits in the top-right corner. It flips each time you tap something.
-{ const wrap = document.createElement("label"); wrap.id = "hapt";
-  wrap.style.cssText = "position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:50;display:flex;align-items:center;gap:6px;font:500 11px Inter,-apple-system;color:#62666D;pointer-events:none;transform:scale(.8);transform-origin:right center";
-  const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.id = "_h"; i.style.cssText = "margin:0;accent-color:#5E6AD2";
-  wrap.append(document.createTextNode("Haptics"), i); document.body.appendChild(wrap);
-  const l = document.createElement("label"); l.htmlFor = "_h"; l.style.display = "none"; document.body.appendChild(l);
-  window.__tick = () => { try { i.click(); } catch (e) {} }; }
 try { window.__DATA = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { window.__DATA = null; }
 addEventListener("hashchange", () => location.reload());
 </script>
@@ -99,7 +97,10 @@ const onDay = k => ROWS.filter(r => r.d === k);
 const monthTotal = sum(MONTH);
 
 // ---- haptics: iOS ticks when a switch control flips; patterns are made of ticks ----
-const tick = window.__tick || (() => {}); // haptics only where the browser allows them (Safari)
+// Haptics, built exactly like test 2 (the one that buzzed): a visible switch in the page, flipped through a hidden label.
+// One sits in the main page's top bar and one in each panel's top bar, so one is always on screen.
+const hswHTML = n => `<span class="hswrap"><input type="checkbox" switch id="hs${n}" class="hsw" tabindex="-1" aria-hidden="true"><label for="hs${n}" class="hidl"></label></span>`;
+const tick = () => { try { const l = ($("#ov").classList.contains("on") && $("#sh .hidl")) || $("#app .hidl"); if (l) l.click(); } catch (e) {} };
 const HAPTIC = { tile: [0, 90], donut: [0], chart: [0], openDay: [0, 70, 140], list: [0], close: [0], back: [0, 60] };
 const buzz = (kind, native) => (HAPTIC[kind] || [0]).forEach(t => (t ? setTimeout(tick, t) : native ? null : tick()));
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,7 +132,7 @@ function sheet(build) { stack.push(build); paint(); }
 function paint() {
   const b = stack[stack.length - 1]; if (!b) { $("#ov").classList.remove("on"); return; }
   const s = b();
-  $("#sh").innerHTML = `<div class="grab"></div><div class="sbar">${stack.length > 1 ? `<div class="btn tap" id="bk">‹ Back</div>` : "<span></span>"}<div class="btn tap" id="cl">Done</div></div>
+  $("#sh").innerHTML = `<div class="grab"></div><div class="sbar">${stack.length > 1 ? `<div class="btn tap" id="bk">‹ Back</div>` : "<span class=\"btnph\"></span>"}${hswHTML("s" + stack.length)}<div class="btn tap" id="cl">Done</div></div>
     <div class="stitle" style="border-color:${s.color || "#EB5757"}">${s.title}</div>${s.body}`;
   $("#ov").classList.add("on"); $("#sh").scrollTop = 0;
   press($("#cl"), "close", () => { stack.length = 0; paint(); });
@@ -226,7 +227,7 @@ const byPayee = {}; MONTH.forEach(r => { const o = (byPayee[r.p] = byPayee[r.p] 
 const topP = Object.entries(byPayee).sort((a, b) => b[1].v - a[1].v).slice(0, 6), tmax = topP.length ? topP[0][1].v : 1;
 const priv = {}; MONTH.filter(r => r.v).forEach(r => (priv[r.v] = (priv[r.v] || 0) + r.a)); const pk = Object.keys(priv).sort(), pmax = Math.max(...Object.values(priv), 1);
 
-$("#app").innerHTML = `<div class="crumb">Spends <b>›</b> ${esc(D.monthName)}</div><div class="top"><h1>${esc(D.monthName)}</h1></div>
+$("#app").innerHTML = `<div class="bar"><div class="crumb">Spends <b>›</b> ${esc(D.monthName)}</div>${hswHTML("m")}</div><div class="top"><h1>${esc(D.monthName)}</h1></div>
 <div class="grid">${tile("tToday", "Spent today", inr(sum(onDay(D.today))), "")}${tile("tWeek", "This week", inr(sum(tw.map(a => ({ a })))), D.change ? `<span style="color:${D.change.up ? "var(--rd)" : "var(--em)"}">${D.change.s}</span>` : "")}
 ${tile("tMonth", esc(D.monthName), inr(monthTotal), `${MONTH.length} payments · avg ${inr(Math.round(D.avg))}/day`)}${tile("tCard", "Credit card", inr(sum(CARD_M)), `${CARD_M.length} txns · ${D.includeCard ? "in totals" : "not in totals"}`, "var(--bl)")}</div>
 <div class="card" id="donutCard"><h2>Where it went <span class="hint">spin it · tap a slice</span></h2>
