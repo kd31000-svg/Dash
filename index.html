@@ -1,82 +1,87 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#09090B"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#08090A"><meta name="robots" content="noindex">
 <title>Dash</title>
-<style>:root{--out:cubic-bezier(.23,1,.32,1);--bg:#09090B;--card:#121214;--line:rgba(255,255,255,.07);--mut:rgba(255,255,255,.5);--em:#34D399;--bl:#60A5FA;--rd:#F87171}
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+:root{--out:cubic-bezier(.23,1,.32,1);--bg:#08090A;--card:#0F1011;--raise:#151617;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.09);--ink:#F7F8F8;--mut:#8A8F98;--dim:#62666D;--acc:#5E6AD2;--acc2:#828FFF;--em:#4CB782;--bl:#4EA7FC;--rd:#EB5757}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-body{-webkit-font-smoothing:antialiased;margin:0;padding:20px 16px 60px;background:var(--bg);color:#FAFAFA;font:15px -apple-system,system-ui,sans-serif;letter-spacing:-.005em}
-.glow{display:none}
-h1{text-wrap:balance;font-size:28px;font-weight:700;letter-spacing:-.025em;margin:8px 2px 18px}
-h2{font-size:13px;font-weight:600;color:#FAFAFA;margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline}
-h3{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:26px 0 8px}
-.hint{font-size:12px;font-weight:400;color:var(--mut)}
+body{-webkit-font-smoothing:antialiased;margin:0;padding:18px 14px 60px;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,system-ui,sans-serif;font-feature-settings:"cv11","ss01","ss03";letter-spacing:-.006em;
+ background-image:radial-gradient(120% 50% at 50% -8%,rgba(94,106,210,.16),transparent 60%);background-repeat:no-repeat}
+h1{text-wrap:balance;font-size:20px;font-weight:600;letter-spacing:-.02em;margin:4px 2px 2px}
+.crumb{font-size:12px;color:var(--dim);margin:6px 2px 0;font-weight:500}.crumb b{color:var(--mut);font-weight:500}
+.top{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 16px}
+h2{font-size:13px;font-weight:500;color:var(--ink);margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h3{font-size:12px;font-weight:500;color:var(--mut);margin:22px 0 6px}
+.hint{font-size:12px;font-weight:400;color:var(--dim)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.tile,.card{position:relative;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 0 0 1px var(--line);animation:up .45s var(--out) var(--d,0ms) both}
-.tile{min-height:100px}
-.card{margin-bottom:8px;padding:18px 16px}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.big{font-size:24px;font-weight:650;margin-top:8px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.mut{color:var(--mut)}.sm{font-size:12px;margin-top:4px;line-height:1.35}.chev{float:right;opacity:.35}
-.tile>.mut:first-child{font-size:13px}
-.tap{position:relative;cursor:pointer;transition:transform .16s var(--out),background-color .15s ease}.tap:active{transform:scale(.97)}
+.tile,.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 40%),var(--card);border-radius:12px;padding:14px;box-shadow:inset 0 0 0 1px var(--line),0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px -12px rgba(0,0,0,.6);animation:up .4s var(--out) var(--d,0ms) both}
+.tile{min-height:92px}.card{margin-bottom:8px;padding:16px 14px}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.big{font-size:22px;font-weight:600;margin-top:6px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}.sm{font-size:12px;margin-top:3px;line-height:1.4}.chev{float:right;color:var(--dim)}
+.tile>.mut:first-child{font-size:12px;font-weight:500}
+.tap{position:relative;cursor:pointer;transition:transform .14s var(--out),background-color .12s ease}.tap:active{transform:scale(.98)}
 .row{display:flex;align-items:center}
-.lg{display:flex;align-items:center;gap:12px;font-size:14px;min-height:40px;padding:6px 10px;margin:0 -10px;border-radius:12px;transition:background-color .2s ease,opacity .2s ease}
-.lg.sel{background:rgba(255,255,255,.06)}#legend:has(.sel) .lg:not(.sel){opacity:.4}
-.dot{width:8px;height:8px;border-radius:4px;flex:none;display:inline-block;margin-right:10px}.lg .dot{margin:0}
-.ln{flex:1}.lp{color:var(--mut);width:40px;text-align:right;font-variant-numeric:tabular-nums}.lv{width:92px;text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
+.lg{display:flex;align-items:center;gap:10px;font-size:13px;min-height:36px;padding:4px 8px;margin:0 -8px;border-radius:8px;transition:background-color .15s ease,opacity .2s ease}
+.lg.sel{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}#legend:has(.sel) .lg:not(.sel){opacity:.4}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block;margin-right:8px}.lg .dot{margin:0}
+.ln{flex:1}.lp{color:var(--dim);width:40px;text-align:right;font-variant-numeric:tabular-nums}.lv{width:90px;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .seg,.lseg{transform-origin:90px 90px;transition:transform .25s var(--out),opacity .25s ease}.seg{animation:grow .6s var(--out) .1s both}
-.seg.dim,.lseg.dim{opacity:.15}.seg.pop{transform:scale(1.05)}
+.seg.dim,.lseg.dim{opacity:.12}.seg.pop{transform:scale(1.05)}
 @keyframes grow{from{transform:rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
-.cd{margin-top:10px;animation:up .25s var(--out) both}
-.cdh{font-weight:600;font-size:14px;margin:6px 0 2px}
-.more{text-align:center;margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);color:#FAFAFA;font:500 14px -apple-system}
-svg text.ax{font-size:10px;fill:rgba(255,255,255,.4);text-anchor:middle}svg text.vl{font-size:9px;fill:rgba(255,255,255,.75);text-anchor:middle;font-weight:500}
+.cd{margin-top:8px;animation:up .25s var(--out) both}.cdh{font-weight:500;font-size:13px;margin:6px 0 2px}
+.more{text-align:center;margin-top:10px;padding:9px;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-weight:500;font-size:13px}
+svg text.ax{font-size:10px;fill:var(--dim);text-anchor:middle;font-family:Inter,-apple-system}svg text.vl{font-size:9px;fill:var(--mut);text-anchor:middle;font-weight:500}
 .db rect,.tapg rect{transition:opacity .15s ease}.wk{position:relative}#days:has(.hi) .db:not(.hi) rect{opacity:.3}
-.tip{font-size:13px;color:var(--mut);margin:-6px 0 8px;min-height:18px;font-variant-numeric:tabular-nums}.tip b{color:#FAFAFA;font-weight:600}
-.hb{display:grid;gap:7px;padding:9px 10px;margin:0 -10px;border-radius:12px}.hb.tap:active{background:rgba(255,255,255,.04)}
-.hbl{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}.hbl b{font-weight:550;font-variant-numeric:tabular-nums}
-.track{height:4px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}.fill{height:4px;border-radius:2px;animation:bar .6s var(--out) .15s both;transform-origin:left}
+.tip{font-size:12px;color:var(--mut);margin:-4px 0 8px;min-height:18px;font-variant-numeric:tabular-nums}.tip b{color:var(--ink);font-weight:500}
+.hb{display:grid;gap:6px;padding:8px;margin:0 -8px;border-radius:8px}.hb.tap:active{background:rgba(255,255,255,.04)}
+.hbl{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.hbl b{font-weight:500;font-variant-numeric:tabular-nums}
+.track{height:4px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden}.fill{height:4px;border-radius:2px;animation:bar .6s var(--out) .15s both;transform-origin:left}
 @keyframes bar{from{transform:scaleX(0)}to{transform:none}}
-.tx{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;box-shadow:0 1px 0 var(--line);font-size:14px}.tx:last-child{box-shadow:none}
-.tx>div:first-child{min-width:0}.tx .mut{font-size:12px}.amt{font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dh{display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:var(--mut);margin:18px -10px 2px;padding:10px;border-radius:12px;font-variant-numeric:tabular-nums}
+.tx{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;box-shadow:0 1px 0 var(--line);font-size:13px}.tx:last-child{box-shadow:none}
+.tx>div:first-child{min-width:0}.tx .mut{font-size:12px}.amt{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dh{display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:var(--mut);margin:16px -8px 2px;padding:8px;border-radius:8px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line);font-variant-numeric:tabular-nums}
 .chip{font-size:11px;font-weight:500;margin-right:2px}
-.key{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-top:10px;flex-wrap:wrap}.key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.key{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:10px;flex-wrap:wrap}.key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 #ov{position:fixed;inset:0;background-color:rgba(0,0,0,0);pointer-events:none;transition:background-color .2s ease-out;z-index:9}
-#ov.on{transition-duration:.3s;background-color:rgba(0,0,0,.6);pointer-events:auto}
-#sh{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#111113;border-radius:24px 24px 0 0;padding:8px 18px 50px;transform:translateY(105%);transition:transform .2s var(--out);will-change:transform;box-shadow:0 0 0 1px var(--line)}
+#ov.on{transition-duration:.3s;background-color:rgba(0,0,0,.65);pointer-events:auto}
+#sh{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:16px 16px 0 0;padding:8px 16px 50px;transform:translateY(105%);transition:transform .2s var(--out);will-change:transform;box-shadow:inset 0 1px 0 var(--line2),0 -24px 60px rgba(0,0,0,.6)}
 #ov.on #sh{transform:none;transition-duration:.32s}
-.grab{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:4px auto 6px}
-.sbar{display:flex;justify-content:space-between;position:sticky;top:-8px;padding:6px 0;z-index:2;background:#111113}
-.btn{min-height:40px;min-width:64px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:#FAFAFA;font:500 15px -apple-system;padding:0 16px;border-radius:20px}
-.stitle{text-wrap:balance;font-size:22px;font-weight:700;letter-spacing:-.02em;margin:10px 0 4px}
-.sbig{font-size:36px;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:6px}
-#sh>*:not(.grab):not(.sbar){animation:up .28s var(--out) both}#sh>*:nth-child(n+5){animation-delay:40ms}#sh>*:nth-child(n+7){animation-delay:80ms}
+.grab{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin:4px auto 6px}
+.sbar{display:flex;justify-content:space-between;position:sticky;top:-8px;padding:6px 0;z-index:2;background:var(--card)}
+.btn{min-height:36px;min-width:60px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-weight:500;font-size:13px;padding:0 14px;border-radius:8px}
+.stitle{text-wrap:balance;font-size:18px;font-weight:600;letter-spacing:-.02em;margin:10px 0 2px}
+.sbig{font-size:32px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:6px}
+#sh>*:not(.grab):not(.sbar){animation:up .26s var(--out) both}#sh>*:nth-child(n+5){animation-delay:40ms}#sh>*:nth-child(n+7){animation-delay:80ms}
 .stage{position:relative;height:215px;perspective:900px;touch-action:pan-y;margin:0}
 .tilt{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-142px 0 0 -135px;transform:rotateX(52deg);transform-style:preserve-3d}
-.spin{position:absolute;inset:0;transform-style:preserve-3d}
-.layer{position:absolute;inset:0;width:270px;height:270px;overflow:visible}
+.spin{position:absolute;inset:0;transform-style:preserve-3d}.layer{position:absolute;inset:0;width:270px;height:270px;overflow:visible}
 .center{position:absolute;left:0;right:0;top:50%;transform:translateY(-32px);text-align:center;pointer-events:none}
-#dc1{font-size:22px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#dc2{font-size:11px;color:var(--mut)}
-.pointer{position:absolute;left:50%;bottom:16px;margin-left:-5px;width:0;height:0;border:5px solid transparent;border-bottom:7px solid rgba(255,255,255,.8);pointer-events:none}
-.front{text-align:center;font-size:13px;color:var(--mut);margin:0 0 12px;min-height:20px;font-variant-numeric:tabular-nums}.front b{color:#FAFAFA;font-weight:600}.front .dot{margin-right:8px}
+#dc1{font-size:20px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#dc2{font-size:11px;color:var(--mut)}
+.pointer{position:absolute;left:50%;bottom:16px;margin-left:-5px;width:0;height:0;border:5px solid transparent;border-bottom:7px solid var(--acc2);pointer-events:none}
+.front{text-align:center;font-size:12px;color:var(--mut);margin:0 0 10px;min-height:20px;font-variant-numeric:tabular-nums}.front b{color:var(--ink);font-weight:500}.front .dot{margin-right:6px}
+.hx{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.011;z-index:3}
 @media (prefers-reduced-motion: reduce){.tile,.card,.seg,.fill,.cd,#sh>*{animation:none}.tap,.seg,.lseg,#sh,#ov,.lg,.db rect,.tapg rect{transition:none}.tap:active{transform:none}}
-
 .empty{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--mut);gap:8px}
 .empty b{color:#FAFAFA;font-size:20px}
+.tap,.wk{position:relative}.hx{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.011;z-index:3}
 </style></head><body>
 <div id="app"></div><div id="ov"><div id="sh"></div></div>
 <script>
-// Haptics: iOS Safari ticks when a switch control flips. Nothing here leaves the phone:
-// the data arrives after "#" in the link, which browsers never send to a server.
-{ const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.id = "_h";
+// Haptics. iOS Safari ticks when a switch flips: always when your finger flips it (an invisible
+// switch sits over each tappable thing), and by code only when the switch is visible, so the
+// code-driven one is fully drawn but tucked under a cover in the bottom corner.
+{ const box = document.createElement("div");
+  box.style.cssText = "position:fixed;right:0;bottom:0;width:60px;height:40px;z-index:2147483646;pointer-events:none";
+  const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.id = "_h";
+  i.style.cssText = "position:absolute;right:6px;bottom:6px;margin:0";
+  const cover = document.createElement("div"); cover.style.cssText = "position:absolute;inset:0;background:#08090A";
   const l = document.createElement("label"); l.htmlFor = "_h";
-  // iOS only ticks for a switch that is on screen, so it sits in the bottom corner, nearly invisible
-  i.style.cssText = "position:fixed;right:2px;bottom:2px;opacity:.02;pointer-events:none;z-index:99;margin:0";
-  l.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none";
-  document.body.appendChild(i); document.body.appendChild(l);
-  window.__tick = () => { try { l.click(); } catch (e) {} }; }
+  box.append(i, cover, l); document.body.appendChild(box);
+  window.__tick = () => { try { l.click(); } catch (e) {} };
+  window.__addHx = el => { if (!(el instanceof HTMLElement) || el.querySelector(":scope > .hx")) return;
+    const x = document.createElement("input"); x.type = "checkbox"; x.setAttribute("switch", ""); x.className = "hx"; x.tabIndex = -1; x.setAttribute("aria-hidden", "true"); el.appendChild(x); }; }
 try { window.__DATA = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { window.__DATA = null; }
 addEventListener("hashchange", () => location.reload());
 </script>
@@ -104,7 +109,7 @@ const HAPTIC = { tile: [0, 90], donut: [0], chart: [0], openDay: [0, 70, 140], l
 const buzz = (kind, native) => (HAPTIC[kind] || [0]).forEach(t => (t ? setTimeout(tick, t) : native ? null : tick()));
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // a real, invisible switch under the finger: iOS gives its own tick when your finger flips it
-const addHx = () => {};
+const addHx = window.__addHx || (() => {}); // a real switch under the finger (works in Safari)
 const press = (el, kind, fn) => { addHx(el); el.addEventListener("click", e => { e.stopPropagation(); buzz(kind, e.target.classList && e.target.classList.contains("hx")); fn(e); }); };
 
 // ---- small building blocks ----
@@ -124,7 +129,7 @@ function paint() {
   const b = stack[stack.length - 1]; if (!b) { $("#ov").classList.remove("on"); return; }
   const s = b();
   $("#sh").innerHTML = `<div class="grab"></div><div class="sbar">${stack.length > 1 ? `<div class="btn tap" id="bk">‹ Back</div>` : "<span></span>"}<div class="btn tap" id="cl">Done</div></div>
-    <div class="stitle" style="border-color:${s.color || "#EF4444"}">${s.title}</div>${s.body}`;
+    <div class="stitle" style="border-color:${s.color || "#EB5757"}">${s.title}</div>${s.body}`;
   $("#ov").classList.add("on"); $("#sh").scrollTop = 0;
   press($("#cl"), "close", () => { stack.length = 0; paint(); });
   if ($("#bk")) press($("#bk"), "back", () => { stack.pop(); paint(); });
@@ -146,29 +151,29 @@ $("#ov").addEventListener("click", e => { if (e.target.id === "ov") { buzz("clos
 // ---- what each tap opens ----
 function daySheet(k) { const list = onDay(k), cc = D.includeCard ? [] : D.card.filter(r => r.d === k);
   const avg = D.avg, v = sum(list), diff = v - avg;
-  return { title: dlabel(k), color: "#10B981", body: head(inr(v), "#FAFAFA", `${list.length} payments · ${avg ? (diff >= 0 ? "▲ " : "▼ ") + inr(Math.abs(Math.round(diff))) + (diff >= 0 ? " above" : " below") + " daily avg" : ""}`) +
+  return { title: dlabel(k), color: "#5E6AD2", body: head(inr(v), "#FAFAFA", `${list.length} payments · ${avg ? (diff >= 0 ? "▲ " : "▼ ") + inr(Math.abs(Math.round(diff))) + (diff >= 0 ? " above" : " below") + " daily avg" : ""}`) +
     (list.length ? section("By category", catBars(list)) : "") + section("Payments", list.slice().reverse().map(r => txRow(r)).join("") || `<div class="mut">No spends this day</div>`) +
     (cc.length ? section(`Credit card · ${inr(sum(cc))}`, cc.map(r => txRow(r)).join("")) : "") }; }
 function weekSheet() { const lw = D.lastWeek.map(k => sum(onDay(k))), tw = D.week.map(k => sum(onDay(k))), list = ROWS.filter(r => D.week.includes(r.d));
   const mx = Math.max(...lw, ...tw, 1);
   const bars = D.week.map((k, i) => `<g class="tapg" data-day="${k}"><rect x="${i * 48}" y="0" width="48" height="130" fill="transparent"/>
     <rect x="${i * 48 + 6}" y="${110 - (lw[i] / mx) * 92}" width="16" height="${(lw[i] / mx) * 92}" rx="3" fill="rgba(255,255,255,.16)"/>
-    <rect x="${i * 48 + 24}" y="${110 - (tw[i] / mx) * 92}" width="16" height="${(tw[i] / mx) * 92}" rx="3" fill="${k === D.today ? "#34D399" : "#10B981"}"/>
+    <rect x="${i * 48 + 24}" y="${110 - (tw[i] / mx) * 92}" width="16" height="${(tw[i] / mx) * 92}" rx="3" fill="${k === D.today ? "#828FFF" : "#5E6AD2"}"/>
     ${tw[i] ? `<text x="${i * 48 + 32}" y="${104 - (tw[i] / mx) * 92}" class="vl">${short(tw[i])}</text>` : ""}<text x="${i * 48 + 23}" y="126" class="ax">${D.labels[i]}</text></g>`).join("");
   const lws = sum(ROWS.filter(r => D.lastWeek.includes(r.d)));
-  return { title: `This week · ${dlabel(D.week[0]).replace(/^\w+, /, "")} – ${dlabel(D.week[6]).replace(/^\w+, /, "")}`, color: "#EF4444",
+  return { title: `This week · ${dlabel(D.week[0]).replace(/^\w+, /, "")} – ${dlabel(D.week[6]).replace(/^\w+, /, "")}`, color: "#EB5757",
     body: head(inr(sum(list)), "#FAFAFA", `${list.length} payments · last week ${inr(lws)}`) +
-      section("Each day (tap a day)", `<div class="wk"><svg viewBox="0 0 336 130" width="100%">${bars}</svg></div><div class="key"><span><i style="background:rgba(255,255,255,.16)"></i>Last week</span><span><i style="background:#10B981"></i>This week</span></div>`) +
+      section("Each day (tap a day)", `<div class="wk"><svg viewBox="0 0 336 130" width="100%">${bars}</svg></div><div class="key"><span><i style="background:rgba(255,255,255,.16)"></i>Last week</span><span><i style="background:#5E6AD2"></i>This week</span></div>`) +
       section("By category", catBars(list)) + section("Payments", txByDay(list)) }; }
 function monthSheet() { const wk = {}; MONTH.forEach(r => { const n = Math.ceil(Number(r.d.slice(8)) / 7); wk[n] = (wk[n] || 0) + r.a; });
   const ks = Object.keys(wk), mx = Math.max(...Object.values(wk), 1);
   const days = {}; MONTH.forEach(r => (days[r.d] = (days[r.d] || 0) + r.a)); const big = Object.entries(days).sort((a, b) => b[1] - a[1])[0];
-  return { title: `${esc(D.monthName)} in detail`, color: "#10B981", body: head(inr(monthTotal), "#FAFAFA", `${MONTH.length} payments · avg ${inr(Math.round(D.avg))}/day${big ? ` · biggest day ${Number(big[0].slice(8))} ${D.shortMonth} (${inr(big[1])})` : ""}`) +
-    section("Week by week", ks.map(n => `<div class="hb"><div class="hbl"><span>Days ${(n - 1) * 7 + 1}–${Math.min(n * 7, 31)}</span><b>${inr(wk[n])}</b></div><div class="track"><div class="fill" style="width:${(wk[n] / mx) * 100}%;background:#3B82F6"></div></div></div>`).join("")) +
+  return { title: `${esc(D.monthName)} in detail`, color: "#5E6AD2", body: head(inr(monthTotal), "#FAFAFA", `${MONTH.length} payments · avg ${inr(Math.round(D.avg))}/day${big ? ` · biggest day ${Number(big[0].slice(8))} ${D.shortMonth} (${inr(big[1])})` : ""}`) +
+    section("Week by week", ks.map(n => `<div class="hb"><div class="hbl"><span>Days ${(n - 1) * 7 + 1}–${Math.min(n * 7, 31)}</span><b>${inr(wk[n])}</b></div><div class="track"><div class="fill" style="width:${(wk[n] / mx) * 100}%;background:#4EA7FC"></div></div></div>`).join("")) +
     section("By category (tap one)", catBars(MONTH)) }; }
 function cardSheet() { const byP = {}; CARD_M.forEach(r => (byP[r.p] = (byP[r.p] || 0) + r.a)); const s = Object.entries(byP).sort((a, b) => b[1] - a[1]), mx = s.length ? s[0][1] : 1;
-  return { title: "Credit card this month", color: "#3B82F6", body: head(inr(sum(CARD_M)), "#FAFAFA", `${CARD_M.length} txns · ${D.includeCard ? "included in totals" : "not in totals"}`) +
-    section("By merchant", s.map(([p, v]) => `<div class="hb"><div class="hbl"><span>${esc(p)}</span><b>${inr(v)}</b></div><div class="track"><div class="fill" style="width:${(v / mx) * 100}%;background:#3B82F6"></div></div></div>`).join("")) +
+  return { title: "Credit card this month", color: "#4EA7FC", body: head(inr(sum(CARD_M)), "#FAFAFA", `${CARD_M.length} txns · ${D.includeCard ? "included in totals" : "not in totals"}`) +
+    section("By merchant", s.map(([p, v]) => `<div class="hb"><div class="hbl"><span>${esc(p)}</span><b>${inr(v)}</b></div><div class="track"><div class="fill" style="width:${(v / mx) * 100}%;background:#4EA7FC"></div></div></div>`).join("")) +
     section("Transactions", CARD_M.slice().reverse().map(r => txRow(r, true)).join("") || `<div class="mut">No card spends this month</div>`) }; }
 function catSheet(c) { const list = MONTH.filter(r => r.c === c), v = sum(list); const byP = {}; list.forEach(r => (byP[r.p] = (byP[r.p] || 0) + r.a));
   const s = Object.entries(byP).sort((a, b) => b[1] - a[1]), mx = s.length ? s[0][1] : 1;
@@ -178,7 +183,7 @@ function catSheet(c) { const list = MONTH.filter(r => r.c === c), v = sum(list);
 function payeeSheet(p) { const list = ROWS.filter(r => r.p === p);
   return { title: esc(p), color: "#A78BFA", body: head(inr(sum(list)), "#FAFAFA", `${list.length} payments in all`) + section("Payments", list.slice().reverse().map(r => txRow(r, true)).join("")) }; }
 function privSheet(k) { const list = MONTH.filter(r => r.v === k);
-  return { title: "🔒 " + esc(k), color: "#EF4444", body: head(inr(sum(list)), "#FAFAFA", `${list.length} payments`) + section("Payments", list.slice().reverse().map(r => txRow(r, true)).join("")) }; }
+  return { title: "🔒 " + esc(k), color: "#EB5757", body: head(inr(sum(list)), "#FAFAFA", `${list.length} payments`) + section("Payments", list.slice().reverse().map(r => txRow(r, true)).join("")) }; }
 
 // connect everything tappable inside a container
 function wire(root) {
@@ -205,20 +210,20 @@ const dmax = Math.max(Math.min(tops[0] || 1, Math.max((tops[1] || 0) * 1.3, D.av
 const W = 340, H = 130, bw = W / Math.max(daily.length, 1);
 const dayBars = daily.map((x, i) => { const capped = x.v + x.c > dmax, sc = capped ? dmax / (x.v + x.c) : 1, h1 = (x.v * sc / dmax) * (H - 30), h2 = (x.c * sc / dmax) * (H - 30), X = i * bw + 1.5, w = Math.max(bw - 3, 2);
   return `<g class="db" data-i="${i}"><rect x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>${capped ? `<text x="${i * bw + bw / 2}" y="${H - 16 - h1 - h2}" class="vl">↑${short(x.v + x.c)}</text>` : ""}
-    <rect x="${X}" y="${H - 14 - h1}" width="${w}" height="${h1}" rx="2" fill="#10B981"/>${h2 > 0 ? `<rect x="${X}" y="${H - 14 - h1 - h2}" width="${w}" height="${h2}" rx="2" fill="#3B82F6"/>` : ""}
+    <rect x="${X}" y="${H - 14 - h1}" width="${w}" height="${h1}" rx="2" fill="#5E6AD2"/>${h2 > 0 ? `<rect x="${X}" y="${H - 14 - h1 - h2}" width="${w}" height="${h2}" rx="2" fill="#4EA7FC"/>` : ""}
     ${x.d === 1 || x.d % 5 === 0 || x.d === D.dayNow ? `<text x="${X + w / 2}" y="${H - 2}" class="ax">${x.d}</text>` : ""}</g>`; }).join("");
 const ay = H - 14 - (D.avg / dmax) * (H - 30);
 
 // this week vs last week
 const lw = D.lastWeek.map(k => sum(onDay(k))), tw = D.week.map(k => sum(onDay(k))), wmax = Math.max(...lw, ...tw, 1);
-const wkBars = D.week.map((k, i) => `<g class="tapg" data-day="${k}"><rect x="${i * 48}" y="0" width="48" height="120" fill="transparent"/><rect x="${i * 48 + 6}" y="${100 - (lw[i] / wmax) * 90}" width="16" height="${(lw[i] / wmax) * 90}" rx="3" fill="rgba(255,255,255,.16)"/><rect x="${i * 48 + 24}" y="${100 - (tw[i] / wmax) * 90}" width="16" height="${(tw[i] / wmax) * 90}" rx="3" fill="${k === D.today ? "#34D399" : "#10B981"}"/><text x="${i * 48 + 23}" y="116" class="ax">${D.labels[i]}</text></g>`).join("");
+const wkBars = D.week.map((k, i) => `<g class="tapg" data-day="${k}"><rect x="${i * 48}" y="0" width="48" height="120" fill="transparent"/><rect x="${i * 48 + 6}" y="${100 - (lw[i] / wmax) * 90}" width="16" height="${(lw[i] / wmax) * 90}" rx="3" fill="rgba(255,255,255,.16)"/><rect x="${i * 48 + 24}" y="${100 - (tw[i] / wmax) * 90}" width="16" height="${(tw[i] / wmax) * 90}" rx="3" fill="${k === D.today ? "#828FFF" : "#5E6AD2"}"/><text x="${i * 48 + 23}" y="116" class="ax">${D.labels[i]}</text></g>`).join("");
 
 // top payees + private split
 const byPayee = {}; MONTH.forEach(r => { const o = (byPayee[r.p] = byPayee[r.p] || { v: 0, n: 0, c: r.c }); o.v += r.a; o.n++; });
 const topP = Object.entries(byPayee).sort((a, b) => b[1].v - a[1].v).slice(0, 6), tmax = topP.length ? topP[0][1].v : 1;
 const priv = {}; MONTH.filter(r => r.v).forEach(r => (priv[r.v] = (priv[r.v] || 0) + r.a)); const pk = Object.keys(priv).sort(), pmax = Math.max(...Object.values(priv), 1);
 
-$("#app").innerHTML = `<h1>${esc(D.monthName)}</h1>
+$("#app").innerHTML = `<div class="crumb">Spends <b>›</b> ${esc(D.monthName)}</div><div class="top"><h1>${esc(D.monthName)}</h1></div>
 <div class="grid">${tile("tToday", "Spent today", inr(sum(onDay(D.today))), "")}${tile("tWeek", "This week", inr(sum(tw.map(a => ({ a })))), D.change ? `<span style="color:${D.change.up ? "var(--rd)" : "var(--em)"}">${D.change.s}</span>` : "")}
 ${tile("tMonth", esc(D.monthName), inr(monthTotal), `${MONTH.length} payments · avg ${inr(Math.round(D.avg))}/day`)}${tile("tCard", "Credit card", inr(sum(CARD_M)), `${CARD_M.length} txns · ${D.includeCard ? "in totals" : "not in totals"}`, "var(--bl)")}</div>
 <div class="card" id="donutCard"><h2>Where it went <span class="hint">spin it · tap a slice</span></h2>
@@ -226,8 +231,8 @@ ${tile("tMonth", esc(D.monthName), inr(monthTotal), `${MONTH.length} payments ·
 <div class="center"><div id="dc1">${short(monthTotal)}</div><div id="dc2">${cats.length} categories</div></div><div class="pointer"></div></div>
 <div id="front" class="front">&nbsp;</div>
 <div id="legend">${cats.map(([c, v]) => `<div class="lg tap" data-c="${esc(c)}"><span class="dot" style="background:${col(c)}"></span><span class="ln">${esc(c)}</span><span class="lp">${pct(v)}</span><span class="lv">${inr(v)}</span></div>`).join("")}</div><div id="catDetail"></div></div>
-<div class="card"><h2>Day by day <span class="hint">tap or slide</span></h2><div id="tip" class="tip">&nbsp;</div><div class="wk" id="daysWrap"><svg id="days" width="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px;touch-action:pan-y">${dayBars}<line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="#EF4444" stroke-dasharray="4 4" stroke-width="1.5" pointer-events="none"/><text x="${W - 2}" y="${ay - 4}" style="font-size:10px;fill:#F87171;text-anchor:end" pointer-events="none">avg ${short(D.avg)}</text></svg></div><div class="key"><span><i style="background:#10B981"></i>Spends</span>${D.includeCard ? "" : `<span><i style="background:#3B82F6"></i>Credit card</span>`}<span><i style="background:#EF4444"></i>Daily avg</span></div></div>
-<div class="card"><h2>This week vs last week <span class="hint">tap a day</span></h2><div class="wk"><svg viewBox="0 0 336 120" width="100%">${wkBars}</svg></div><div class="key"><span><i style="background:rgba(255,255,255,.16)"></i>Last week ${inr(lw.reduce((a, b) => a + b, 0))}</span><span><i style="background:#10B981"></i>This week ${inr(tw.reduce((a, b) => a + b, 0))}</span></div></div>
+<div class="card"><h2>Day by day <span class="hint">tap or slide</span></h2><div id="tip" class="tip">&nbsp;</div><div class="wk" id="daysWrap"><svg id="days" width="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px;touch-action:pan-y">${dayBars}<line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="#EB5757" stroke-dasharray="4 4" stroke-width="1.5" pointer-events="none"/><text x="${W - 2}" y="${ay - 4}" style="font-size:10px;fill:#F87171;text-anchor:end" pointer-events="none">avg ${short(D.avg)}</text></svg></div><div class="key"><span><i style="background:#5E6AD2"></i>Spends</span>${D.includeCard ? "" : `<span><i style="background:#4EA7FC"></i>Credit card</span>`}<span><i style="background:#EF4444"></i>Daily avg</span></div></div>
+<div class="card"><h2>This week vs last week <span class="hint">tap a day</span></h2><div class="wk"><svg viewBox="0 0 336 120" width="100%">${wkBars}</svg></div><div class="key"><span><i style="background:rgba(255,255,255,.16)"></i>Last week ${inr(lw.reduce((a, b) => a + b, 0))}</span><span><i style="background:#5E6AD2"></i>This week ${inr(tw.reduce((a, b) => a + b, 0))}</span></div></div>
 <div class="card"><h2>Top payees</h2>${topP.map(([p, o]) => `<div class="hb tap" data-payee="${esc(p)}"><div class="hbl"><span>${esc(p)} <span class="mut sm">${o.n}× · ${esc(o.c)}</span></span><b>${inr(o.v)}</b></div><div class="track"><div class="fill" style="width:${(o.v / tmax) * 100}%;background:${col(o.c)}"></div></div></div>`).join("") || '<div class="mut">No spends yet</div>'}</div>
 ${pk.length ? `<div class="card"><h2>🔒 Personal (private)</h2>${pk.map(k => `<div class="hb tap" data-priv="${esc(k)}"><div class="hbl"><span>${esc(k)}</span><b>${inr(priv[k])}</b></div><div class="track"><div class="fill" style="width:${(priv[k] / pmax) * 100}%;background:#EF4444"></div></div></div>`).join("")}</div>` : ""}
 <div class="card"><h2>All spends</h2>${txByDay(MONTH)}</div>`;
