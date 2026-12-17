@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#08090A"><meta name="robots" content="noindex">
 <title>Dash</title>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+<style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 :root{--out:cubic-bezier(.23,1,.32,1);--bg:#08090A;--card:#0F1011;--raise:#151617;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.09);--ink:#F7F8F8;--mut:#8A8F98;--dim:#62666D;--acc:#5E6AD2;--acc2:#828FFF;--em:#4CB782;--bl:#4EA7FC;--rd:#EB5757}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 body{-webkit-font-smoothing:antialiased;margin:0;padding:18px 14px 60px;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,system-ui,sans-serif;font-feature-settings:"cv11","ss01","ss03";letter-spacing:-.006em;
@@ -63,6 +64,22 @@ svg text.ax{font-size:10px;fill:var(--dim);text-anchor:middle;font-family:Inter,
 .front{text-align:center;font-size:12px;color:var(--mut);margin:0 0 10px;min-height:20px;font-variant-numeric:tabular-nums}.front b{color:var(--ink);font-weight:500}.front .dot{margin-right:6px}
 .hx{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.011;z-index:3}
 @media (prefers-reduced-motion: reduce){.tile,.card,.seg,.fill,.cd,#sh>*{animation:none}.tap,.seg,.lseg,#sh,#ov,.lg,.db rect,.tapg rect{transition:none}.tap:active{transform:none}}
+
+.bar{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;margin:-18px -14px 0;padding:14px 14px 8px;background:linear-gradient(var(--bg) 75%,rgba(8,9,10,0))}
+.bar .crumb{margin:0}
+.hswrap{display:inline-flex;align-items:center}.hsw{margin:0;opacity:.02}
+.hidl{position:fixed;left:-99px;top:0;opacity:0}
+.btnph{min-width:60px}
+
+h1,.big,.sbig,.stitle,#dc1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:34px;line-height:1.05;margin:6px 2px 4px}
+.big{font-size:32px;line-height:1.05;margin-top:8px}
+.sbig{font-size:52px;line-height:1;margin-top:8px}
+.stitle{font-size:28px;line-height:1.1;margin:12px 0 4px}
+#dc1{font-size:32px;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+#dc1 .cur{font-size:.6em;vertical-align:.32em;margin-right:1px;color:var(--mut)}
+#dc2{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.center{transform:translateY(-34px)}
 .empty{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--mut);gap:8px}
 .empty b{color:#FAFAFA;font-size:20px}
 .tap,.wk{position:relative}.hx{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.011;z-index:3}
@@ -232,7 +249,7 @@ $("#app").innerHTML = `<div class="bar"><div class="crumb">Spends <b>›</b> ${e
 ${tile("tMonth", esc(D.monthName), inr(monthTotal), `${MONTH.length} payments · avg ${inr(Math.round(D.avg))}/day`)}${tile("tCard", "Credit card", inr(sum(CARD_M)), `${CARD_M.length} txns · ${D.includeCard ? "in totals" : "not in totals"}`, "var(--bl)")}</div>
 <div class="card" id="donutCard"><h2>Where it went <span class="hint">spin it · tap a slice</span></h2>
 <div class="stage" id="stage"><div class="tilt"><div class="spin" id="spin">${[7,6,5,4,3,2,1].map(i => `<svg class="layer" style="transform:translateZ(${-i * 1.6}px);filter:brightness(${0.3 + 0.04 * (7 - i)}) saturate(.8)" viewBox="0 0 180 180">${donutSvg("lseg")}</svg>`).join("")}<svg id="donut" class="layer top" viewBox="0 0 180 180">${donutSvg("seg")}</svg></div></div>
-<div class="center"><div id="dc1">${short(monthTotal)}</div><div id="dc2">${cats.length} categories</div></div><div class="pointer"></div></div>
+<div class="center"><div id="dc1"><span class="cur">₹</span>${short(monthTotal)}</div><div id="dc2">spent in ${esc(D.monthName)}</div></div><div class="pointer"></div></div>
 <div id="front" class="front">&nbsp;</div>
 <div id="legend">${cats.map(([c, v]) => `<div class="lg tap" data-c="${esc(c)}"><span class="dot" style="background:${col(c)}"></span><span class="ln">${esc(c)}</span><span class="lp">${pct(v)}</span><span class="lv">${inr(v)}</span></div>`).join("")}</div><div id="catDetail"></div></div>
 <div class="card"><h2>Day by day <span class="hint">tap or slide</span></h2><div id="tip" class="tip">&nbsp;</div><div class="wk" id="daysWrap"><svg id="days" width="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px;touch-action:pan-y">${dayBars}<line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="#EB5757" stroke-dasharray="4 4" stroke-width="1.5" pointer-events="none"/><text x="${W - 2}" y="${ay - 4}" style="font-size:10px;fill:#F87171;text-anchor:end" pointer-events="none">avg ${short(D.avg)}</text></svg></div><div class="key"><span><i style="background:#5E6AD2"></i>Spends</span>${D.includeCard ? "" : `<span><i style="background:#4EA7FC"></i>Credit card</span>`}<span><i style="background:#EF4444"></i>Daily avg</span></div></div>
@@ -265,8 +282,8 @@ function setFocus(c, turn = true) {
   document.querySelectorAll("#legend .lg").forEach(l => l.classList.toggle("sel", l.dataset.c === focus));
   if (focus && turn) { const sg = segs.find(s => s.c === focus); target = Math.PI / 2 - sg.m; vel = 0; }
   const v = focus ? sum(MONTH.filter(r => r.c === focus)) : monthTotal;
-  $("#dc1").textContent = short(v);
-  $("#dc2").textContent = focus ? pct(v) + " of month" : `${cats.length} categories`;
+  $("#dc1").innerHTML = `<span class="cur">₹</span>${short(v)}`;
+  $("#dc2").textContent = focus ? `${focus.length > 18 ? focus.slice(0, 17) + "…" : focus} · ${pct(v)}` : `spent in ${D.monthName}`;
   const list = focus ? MONTH.filter(r => r.c === focus) : [];
   $("#catDetail").innerHTML = focus ? `<div class="cd"><div class="cdh" style="color:${col(focus)}">${esc(focus)} · ${inr(v)}</div>${list.slice(-5).reverse().map(r => txRow(r, true)).join("")}<div class="more tap" data-cat="${esc(focus)}">See all ${list.length} payments ›</div></div>` : "";
   if (focus) press($("#catDetail .more"), "list", () => sheet(() => catSheet(focus)));
