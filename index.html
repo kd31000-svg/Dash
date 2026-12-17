@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#08090A"><meta name="robots" content="noindex">
 <title>Dash</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
@@ -69,19 +69,14 @@ svg text.ax{font-size:10px;fill:var(--dim);text-anchor:middle;font-family:Inter,
 </style></head><body>
 <div id="app"></div><div id="ov"><div id="sh"></div></div>
 <script>
-// Haptics. iOS Safari ticks when a switch flips: always when your finger flips it (an invisible
-// switch sits over each tappable thing), and by code only when the switch is visible, so the
-// code-driven one is fully drawn but tucked under a cover in the bottom corner.
-{ const box = document.createElement("div");
-  box.style.cssText = "position:fixed;right:0;bottom:0;width:60px;height:40px;z-index:2147483646;pointer-events:none";
-  const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.id = "_h";
-  i.style.cssText = "position:absolute;right:6px;bottom:6px;margin:0";
-  const cover = document.createElement("div"); cover.style.cssText = "position:absolute;inset:0;background:#08090A";
-  const l = document.createElement("label"); l.htmlFor = "_h";
-  box.append(i, cover, l); document.body.appendChild(box);
-  window.__tick = () => { try { l.click(); } catch (e) {} };
-  window.__addHx = el => { if (!(el instanceof HTMLElement) || el.querySelector(":scope > .hx")) return;
-    const x = document.createElement("input"); x.type = "checkbox"; x.setAttribute("switch", ""); x.className = "hx"; x.tabIndex = -1; x.setAttribute("aria-hidden", "true"); el.appendChild(x); }; }
+// Haptics: iOS ticks when a switch flips, and code can only flip one that is visible on screen,
+// so a small real switch sits in the top-right corner. It flips each time you tap something.
+{ const wrap = document.createElement("label"); wrap.id = "hapt";
+  wrap.style.cssText = "position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:50;display:flex;align-items:center;gap:6px;font:500 11px Inter,-apple-system;color:#62666D;pointer-events:none;transform:scale(.8);transform-origin:right center";
+  const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.id = "_h"; i.style.cssText = "margin:0;accent-color:#5E6AD2";
+  wrap.append(document.createTextNode("Haptics"), i); document.body.appendChild(wrap);
+  const l = document.createElement("label"); l.htmlFor = "_h"; l.style.display = "none"; document.body.appendChild(l);
+  window.__tick = () => { try { i.click(); } catch (e) {} }; }
 try { window.__DATA = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { window.__DATA = null; }
 addEventListener("hashchange", () => location.reload());
 </script>
@@ -109,13 +104,16 @@ const HAPTIC = { tile: [0, 90], donut: [0], chart: [0], openDay: [0, 70, 140], l
 const buzz = (kind, native) => (HAPTIC[kind] || [0]).forEach(t => (t ? setTimeout(tick, t) : native ? null : tick()));
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // a real, invisible switch under the finger: iOS gives its own tick when your finger flips it
-const addHx = window.__addHx || (() => {}); // a real switch under the finger (works in Safari)
+const addHx = () => {}; // no switches under the finger: they hijacked swipes
 // a touch that moves more than a few pixels, or scrolls anything, is a scroll, never a tap
-let dragged = false, t0x = 0, t0y = 0;
-document.addEventListener("touchstart", e => { const t = e.touches[0]; t0x = t.clientX; t0y = t.clientY; dragged = false; }, { passive: true, capture: true });
-document.addEventListener("touchmove", e => { const t = e.touches[0]; if (Math.hypot(t.clientX - t0x, t.clientY - t0y) > 8) dragged = true; }, { passive: true, capture: true });
-document.addEventListener("scroll", () => { dragged = true; }, { passive: true, capture: true });
-const press = (el, kind, fn) => { addHx(el); el.addEventListener("click", e => { e.stopPropagation(); if (dragged) { e.preventDefault(); return; } buzz(kind, e.target.classList && e.target.classList.contains("hx")); fn(e); }); };
+let moved8 = false, t0x = 0, t0y = 0, s0 = 0, p0 = 0;
+const shEl = document.getElementById("sh");
+document.addEventListener("touchstart", e => { const t = e.touches[0]; t0x = t.clientX; t0y = t.clientY; moved8 = false; s0 = scrollY; p0 = shEl ? shEl.scrollTop : 0; }, { passive: true, capture: true });
+document.addEventListener("touchmove", e => { const t = e.touches[0]; if (Math.hypot(t.clientX - t0x, t.clientY - t0y) > 10) moved8 = true; }, { passive: true, capture: true });
+const isDrag = () => moved8 || Math.abs(scrollY - s0) > 6 || Math.abs((shEl ? shEl.scrollTop : 0) - p0) > 6;
+let dragged = false; // kept for older checks
+Object.defineProperty(window, "__drag", { get: isDrag });
+const press = (el, kind, fn) => { addHx(el); el.addEventListener("click", e => { e.stopPropagation(); if (isDrag()) { e.preventDefault(); return; } buzz(kind, e.target.classList && e.target.classList.contains("hx")); fn(e); }); };
 
 // ---- small building blocks ----
 const catSplit = list => { const m = {}; list.forEach(r => (m[r.c] = (m[r.c] || 0) + r.a)); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
@@ -140,7 +138,7 @@ function paint() {
   if ($("#bk")) press($("#bk"), "back", () => { stack.pop(); paint(); });
   wire($("#sh"));
 }
-$("#ov").addEventListener("click", e => { if (e.target.id === "ov" && !dragged) { buzz("close"); stack.length = 0; paint(); } });
+$("#ov").addEventListener("click", e => { if (e.target.id === "ov" && !isDrag()) { buzz("close"); stack.length = 0; paint(); } });
 // swipe the panel down to close it (only when it is scrolled to the top)
 { const sh = $("#sh"), ov = $("#ov"); let y0 = 0, dy = 0, t0 = 0, on = false;
   sh.addEventListener("touchstart", e => { on = sh.scrollTop <= 0; y0 = e.touches[0].clientY; dy = 0; t0 = performance.now(); }, { passive: true });
@@ -285,7 +283,7 @@ function planCoastTicks() { const k = -Math.log(0.12); let last = null, n = 0;
   for (let t = 0.01; t < 2.5 && n < 40; t += 0.01) { const th = theta + (vel / k) * (1 - Math.exp(-k * t)); const c = at(th);
     if (c !== last) { last = c; n++; setTimeout(tick, t * 1000); } if (Math.abs(vel * Math.exp(-k * t)) < 0.05) break; } }
 stage.addEventListener("click", e => {
-  if (dragged) { e.preventDefault(); return; }
+  if (isDrag()) { e.preventDefault(); return; }
   if (Math.abs(e.clientX - downX) < 6) { vel = 0; const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && (x.classList.contains("seg") || x.classList.contains("lseg")));
     buzz("donut", e.target.classList.contains("hx")); if (el) setFocus(el.dataset.c); else if (focus) setFocus(focus); } });
 stage.addEventListener("pointercancel", () => { dragging = false; vel = 0; });
@@ -299,7 +297,7 @@ function show(i) { if (i === cur) return; cur = i; tick(); const x = daily[i];
   $("#tip").innerHTML = `<b>${dlabel(x.k)}</b> · ${inr(x.v)}${x.c ? ` <span style="color:#60A5FA">+ card ${inr(x.c)}</span>` : ""}`; }
 dW.addEventListener("pointerdown", e => { moved = false; cur = -1; show(idxAt(e)); });
 dW.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") { const i = idxAt(e); if (i !== cur) moved = true; show(i); } });
-dW.addEventListener("click", e => { e.stopPropagation(); if (dragged) { e.preventDefault(); return; } const i = idxAt(e); if (!moved) { buzz("openDay", e.target.classList.contains("hx")); sheet(() => daySheet(daily[i].k)); } });
+dW.addEventListener("click", e => { e.stopPropagation(); if (isDrag()) { e.preventDefault(); return; } const i = idxAt(e); if (!moved) { buzz("openDay", e.target.classList.contains("hx")); sheet(() => daySheet(daily[i].k)); } });
 
 // stagger the cards in, one after another
 document.querySelectorAll("#app > .grid > .tile, #app > .card").forEach((el, i) => el.style.setProperty("--d", i * 55 + "ms"));
