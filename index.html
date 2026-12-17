@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#08090A"><meta name="robots" content="noindex">
 <title>Dash</title>
-<style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+<style>@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 :root{--out:cubic-bezier(.23,1,.32,1);--bg:#08090A;--card:#0F1011;--raise:#151617;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.09);--ink:#F7F8F8;--mut:#8A8F98;--dim:#62666D;--acc:#5E6AD2;--acc2:#828FFF;--em:#4CB782;--bl:#4EA7FC;--rd:#EB5757}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-body{-webkit-font-smoothing:antialiased;margin:0;padding:18px 14px 60px;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,system-ui,sans-serif;font-feature-settings:"cv11","ss01","ss03";letter-spacing:-.006em;
+body{-webkit-font-smoothing:antialiased;margin:0;padding:18px 14px 60px;background:var(--bg);color:var(--ink);font:14px/1.45 Archivo,-apple-system,system-ui,sans-serif;font-feature-settings:"tnum";letter-spacing:-.006em;
  background-image:radial-gradient(120% 50% at 50% -8%,rgba(94,106,210,.16),transparent 60%);background-repeat:no-repeat}
 h1{text-wrap:balance;font-size:20px;font-weight:600;letter-spacing:-.02em;margin:4px 2px 2px}
 .crumb{font-size:12px;color:var(--dim);margin:6px 2px 0;font-weight:500}.crumb b{color:var(--mut);font-weight:500}
@@ -33,7 +33,7 @@ h3{font-size:12px;font-weight:500;color:var(--mut);margin:22px 0 6px}
 @keyframes grow{from{transform:rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
 .cd{margin-top:8px;animation:up .25s var(--out) both}.cdh{font-weight:500;font-size:13px;margin:6px 0 2px}
 .more{text-align:center;margin-top:10px;padding:9px;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-weight:500;font-size:13px}
-svg text.ax{font-size:10px;fill:var(--dim);text-anchor:middle;font-family:Inter,-apple-system}svg text.vl{font-size:9px;fill:var(--mut);text-anchor:middle;font-weight:500}
+svg text.ax{font-size:10px;fill:var(--dim);text-anchor:middle;font-family:Archivo,-apple-system}svg text.vl{font-size:9px;fill:var(--mut);text-anchor:middle;font-weight:500}
 .db rect,.tapg rect{transition:opacity .15s ease}.wk{position:relative}#days:has(.hi) .db:not(.hi) rect{opacity:.3}
 .tip{font-size:12px;color:var(--mut);margin:-4px 0 8px;min-height:18px;font-variant-numeric:tabular-nums}.tip b{color:var(--ink);font-weight:500}
 .hb{display:grid;gap:6px;padding:8px;margin:0 -8px;border-radius:8px}.hb.tap:active{background:rgba(255,255,255,.04)}
@@ -71,14 +71,14 @@ svg text.ax{font-size:10px;fill:var(--dim);text-anchor:middle;font-family:Inter,
 .hidl{position:fixed;left:-99px;top:0;opacity:0}
 .btnph{min-width:60px}
 
-h1,.big,.sbig,.stitle,#dc1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-h1{font-size:34px;line-height:1.05;margin:6px 2px 4px}
-.big{font-size:32px;line-height:1.05;margin-top:8px}
-.sbig{font-size:52px;line-height:1;margin-top:8px}
-.stitle{font-size:28px;line-height:1.1;margin:12px 0 4px}
-#dc1{font-size:32px;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.9)}
-#dc1 .cur{font-size:.6em;vertical-align:.32em;margin-right:1px;color:var(--mut)}
-#dc2{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+h1,.big,.sbig,.stitle,#dc1{font-family:Archivo,-apple-system,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;letter-spacing:-.03em}
+h1{font-size:28px;line-height:1.05;margin:6px 2px 6px}
+.big{font-size:24px;line-height:1.05;margin-top:8px}
+.sbig{font-size:40px;line-height:1;margin-top:8px}
+.stitle{font-size:20px;font-weight:700;line-height:1.15;margin:12px 0 4px}
+#dc1{font-size:19px;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+#dc1 .cur{font-size:.7em;vertical-align:.12em;margin-right:2px;color:var(--ink)}
+#dc2{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
 .center{transform:translateY(-34px)}
 .empty{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--mut);gap:8px}
 .empty b{color:#FAFAFA;font-size:20px}
