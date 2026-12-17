@@ -78,7 +78,7 @@ h1{font-size:28px;line-height:1.05;margin:6px 2px 6px}
 .stitle{font-size:20px;font-weight:700;line-height:1.15;margin:12px 0 4px}
 #dc1{font-size:19px;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.9)}
 #dc1 .cur{font-size:.7em;vertical-align:.12em;margin-right:2px;color:var(--ink)}
-#dc2{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
+#dc2{font-size:10.5px;letter-spacing:.01em;margin-top:5px}
 .center{transform:translateY(-34px)}
 .empty{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--mut);gap:8px}
 .empty b{color:#FAFAFA;font-size:20px}
@@ -218,6 +218,7 @@ function wire(root) {
 // ---------- the page ----------
 const cats = catSplit(MONTH);
 const pct = v => Math.round((v / (monthTotal || 1)) * 100) + "%";
+const monLabel = D.shortMonth + "-" + D.monthKey.slice(2, 4) + " Spends"; // e.g. "Dec-26 Spends"
 function donutSvg(cls) { let a0 = -Math.PI / 2, out = ""; const R = 70, r0 = 46;
   cats.forEach(([c, v]) => { const a1 = a0 + (v / (monthTotal || 1)) * Math.PI * 2 - (cats.length > 1 ? 0.0001 : 0), lg = a1 - a0 > Math.PI ? 1 : 0, p = (r, a) => `${90 + r * Math.cos(a)},${90 + r * Math.sin(a)}`;
     out += `<path class="${cls}" data-c="${esc(c)}" d="M${p(R, a0)} A${R},${R} 0 ${lg} 1 ${p(R, a1)} L${p(r0, a1)} A${r0},${r0} 0 ${lg} 0 ${p(r0, a0)} Z" fill="${col(c)}"/>`; a0 = a1; });
@@ -249,7 +250,7 @@ $("#app").innerHTML = `<div class="bar"><div class="crumb">Spends <b>›</b> ${e
 ${tile("tMonth", esc(D.monthName), inr(monthTotal), `${MONTH.length} payments · avg ${inr(Math.round(D.avg))}/day`)}${tile("tCard", "Credit card", inr(sum(CARD_M)), `${CARD_M.length} txns · ${D.includeCard ? "in totals" : "not in totals"}`, "var(--bl)")}</div>
 <div class="card" id="donutCard"><h2>Where it went <span class="hint">spin it · tap a slice</span></h2>
 <div class="stage" id="stage"><div class="tilt"><div class="spin" id="spin">${[7,6,5,4,3,2,1].map(i => `<svg class="layer" style="transform:translateZ(${-i * 1.6}px);filter:brightness(${0.3 + 0.04 * (7 - i)}) saturate(.8)" viewBox="0 0 180 180">${donutSvg("lseg")}</svg>`).join("")}<svg id="donut" class="layer top" viewBox="0 0 180 180">${donutSvg("seg")}</svg></div></div>
-<div class="center"><div id="dc1"><span class="cur">₹</span>${short(monthTotal)}</div><div id="dc2">spent in ${esc(D.monthName)}</div></div><div class="pointer"></div></div>
+<div class="center"><div id="dc1"><span class="cur">₹</span>${short(monthTotal)}</div><div id="dc2">${esc(monLabel)}</div></div><div class="pointer"></div></div>
 <div id="front" class="front">&nbsp;</div>
 <div id="legend">${cats.map(([c, v]) => `<div class="lg tap" data-c="${esc(c)}"><span class="dot" style="background:${col(c)}"></span><span class="ln">${esc(c)}</span><span class="lp">${pct(v)}</span><span class="lv">${inr(v)}</span></div>`).join("")}</div><div id="catDetail"></div></div>
 <div class="card"><h2>Day by day <span class="hint">tap or slide</span></h2><div id="tip" class="tip">&nbsp;</div><div class="wk" id="daysWrap"><svg id="days" width="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px;touch-action:pan-y">${dayBars}<line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="#EB5757" stroke-dasharray="4 4" stroke-width="1.5" pointer-events="none"/><text x="${W - 2}" y="${ay - 4}" style="font-size:10px;fill:#F87171;text-anchor:end" pointer-events="none">avg ${short(D.avg)}</text></svg></div><div class="key"><span><i style="background:#5E6AD2"></i>Spends</span>${D.includeCard ? "" : `<span><i style="background:#4EA7FC"></i>Credit card</span>`}<span><i style="background:#EF4444"></i>Daily avg</span></div></div>
@@ -283,7 +284,7 @@ function setFocus(c, turn = true) {
   if (focus && turn) { const sg = segs.find(s => s.c === focus); target = Math.PI / 2 - sg.m; vel = 0; }
   const v = focus ? sum(MONTH.filter(r => r.c === focus)) : monthTotal;
   $("#dc1").innerHTML = `<span class="cur">₹</span>${short(v)}`;
-  $("#dc2").textContent = focus ? `${focus.length > 18 ? focus.slice(0, 17) + "…" : focus} · ${pct(v)}` : `spent in ${D.monthName}`;
+  $("#dc2").textContent = focus ? `${focus.length > 18 ? focus.slice(0, 17) + "…" : focus} · ${pct(v)}` : monLabel;
   const list = focus ? MONTH.filter(r => r.c === focus) : [];
   $("#catDetail").innerHTML = focus ? `<div class="cd"><div class="cdh" style="color:${col(focus)}">${esc(focus)} · ${inr(v)}</div>${list.slice(-5).reverse().map(r => txRow(r, true)).join("")}<div class="more tap" data-cat="${esc(focus)}">See all ${list.length} payments ›</div></div>` : "";
   if (focus) press($("#catDetail .more"), "list", () => sheet(() => catSheet(focus)));
