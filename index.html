@@ -72,7 +72,10 @@ svg text.ax{font-size:10px;fill:rgba(255,255,255,.4);text-anchor:middle}svg text
 // the data arrives after "#" in the link, which browsers never send to a server.
 { const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.id = "_h";
   const l = document.createElement("label"); l.htmlFor = "_h";
-  for (const e of [i, l]) { e.style.cssText = "position:fixed;left:-100px;top:0;opacity:0;pointer-events:none"; document.body.appendChild(e); }
+  // iOS only ticks for a switch that is on screen, so it sits in the bottom corner, nearly invisible
+  i.style.cssText = "position:fixed;right:2px;bottom:2px;opacity:.02;pointer-events:none;z-index:99;margin:0";
+  l.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none";
+  document.body.appendChild(i); document.body.appendChild(l);
   window.__tick = () => { try { l.click(); } catch (e) {} }; }
 try { window.__DATA = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { window.__DATA = null; }
 addEventListener("hashchange", () => location.reload());
