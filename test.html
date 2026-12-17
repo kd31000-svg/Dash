@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><title>Haptic test</title><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><style>
+body{margin:0;padding:20px;background:#05070A;color:#fff;font:16px -apple-system,system-ui}
+h1{font-size:24px;margin:6px 0 4px}p{color:rgba(255,255,255,.6);font-size:14px;margin:0 0 18px}
+.t{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;margin-bottom:12px}
+.n{width:34px;height:34px;border-radius:17px;background:#10B981;color:#000;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.d{flex:1}.d b{display:block}.d span{font-size:13px;color:rgba(255,255,255,.6)}
+button{border:0;border-radius:14px;padding:12px 16px;background:#3B82F6;color:#fff;font:600 15px -apple-system}
+.hid{position:fixed;left:-99px;opacity:0}
+label.big{display:block;text-align:center;background:#EF4444;border-radius:14px;padding:12px 16px;font-weight:600;position:relative;overflow:hidden}
+label.big input{position:absolute;inset:0;opacity:0.01;margin:0;width:100%;height:100%}
+input[switch]{transform:scale(1.4)}
+</style></head><body>
+<h1>Haptic test</h1><p>Tap each one and remember the numbers that buzz.</p><p id="ua"></p>
+<div class="t"><div class="n">1</div><div class="d"><b>Hidden switch, clicked by code</b><span>what the dashboard uses now</span></div><button id="b1">Tap</button></div>
+<div class="t"><div class="n">2</div><div class="d"><b>Visible switch, clicked by code</b><span>same, but the switch is on screen</span></div><button id="b2">Tap</button><input type="checkbox" switch id="s2"></div>
+<div class="t"><div class="n">3</div><div class="d"><b>Real switch you flip</b><span>tap the switch itself</span></div><input type="checkbox" switch></div>
+<div class="t"><div class="n">4</div><div class="d"><b>Invisible switch under your finger</b><span>the whole button is a switch</span></div><label class="big">Tap<input type="checkbox" switch></label></div>
+<div class="t"><div class="n">5</div><div class="d"><b>Vibrate API</b><span>usually not on iPhone</span></div><button id="b5">Tap</button></div>
+<input type="checkbox" switch id="h1" class="hid"><label for="h1" id="l1" class="hid"></label><label for="s2" id="l2" class="hid"></label>
+<script>
+document.getElementById("b1").onclick=()=>document.getElementById("l1").click();
+document.getElementById("b2").onclick=()=>document.getElementById("l2").click();
+document.getElementById("b5").onclick=()=>{try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}};
+document.getElementById("ua").textContent=navigator.userAgent;</script></body></html>
